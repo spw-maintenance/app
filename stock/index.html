@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>สต๊อก SPW</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="สต๊อก">
+<meta name="theme-color" content="#17475a">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:17px/1.6 -apple-system,system-ui,"Leelawadee UI",Tahoma,sans-serif;color:#12303c;background:#eef3f5}
+header{background:#17475a;color:#fff;padding:calc(env(safe-area-inset-top) + 22px) 20px 22px}
+header>div{max-width:520px;margin:auto;display:flex;gap:14px;align-items:center}
+header img{width:64px;height:64px;border-radius:15px;border:2px solid rgba(255,255,255,.35)}
+h1{margin:0;font-size:22px;line-height:1.3}header p{margin:2px 0 0;color:#d5e6f0;font-size:14px}
+main{max-width:520px;margin:auto;padding:18px 16px 40px}
+section{background:#fff;border:1px solid #dbe4e8;border-radius:16px;padding:18px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:18px}ol{margin:0;padding-left:22px}li{margin-bottom:8px}
+.btn{display:block;text-align:center;background:#17475a;color:#fff;text-decoration:none;border-radius:12px;padding:14px;font-weight:700}
+.muted{color:#55707b;font-size:14px;margin:10px 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div><img src="apple-touch-icon.png" alt=""><div><h1>SPW สต๊อก</h1><p>รับเข้า เบิกออก และเช็กยอดคงเหลือ</p></div></div></header>
+<main>
+<section><a class="btn" id="open" href="#">เปิดแอปสต๊อก</a><p class="muted">ลงชื่อเข้าใช้ด้วย Gmail ที่ได้รับสิทธิ์แล้ว</p></section>
+<section id="ios" hidden><h2>เพิ่มไอคอนบน iPhone / iPad</h2><ol><li>เปิดหน้านี้ใน Safari</li><li>กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น)</li><li>เลือก “เพิ่มไปยังหน้าจอโฮม”</li><li>กด “เพิ่ม”</li></ol></section>
+<section id="android" hidden><h2>เพิ่มไอคอนบน Android</h2><ol><li>เปิดหน้านี้ใน Chrome</li><li>กดปุ่ม ⋮ มุมขวาบน</li><li>เลือก “เพิ่มลงในหน้าจอหลัก” หรือ “ติดตั้งแอป”</li></ol></section>
+<section id="pc" hidden><h2>เพิ่มไอคอนบนคอม</h2><ol><li>เปิดหน้านี้ใน Chrome</li><li>กดปุ่ม ⋮ มุมขวาบน</li><li>เลือก “แคสต์ บันทึก และแชร์” แล้วเลือกติดตั้งหรือสร้างทางลัด</li></ol></section>
+</main>
+<script>
+var APP_URL = 'https://script.google.com/macros/s/AKfycbwrJG6ZQGiSPV50Ogwekk-hFLYq9CIPW1SkO9vOjfx6261Q9SWMRLjx1-xldkr2sPuY3g/exec';
+document.getElementById('open').href = APP_URL;
+var ua = navigator.userAgent;
+var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+document.getElementById(ios ? 'ios' : /Android/i.test(ua) ? 'android' : 'pc').hidden = false;
+// เปิดจากไอคอนบนหน้าจอโฮม: เข้าแอปให้เลย
+if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.href = APP_URL;
+</script>
+</body>
+</html>
