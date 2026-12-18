@@ -22,24 +22,34 @@ main{max-width:520px;margin:auto;padding:18px 16px 40px}
 section{background:#fff;border:1px solid #dbe4e8;border-radius:16px;padding:18px;margin-bottom:14px}
 h2{margin:0 0 10px;font-size:18px}ol{margin:0;padding-left:22px}li{margin-bottom:8px}
 .btn{display:block;text-align:center;background:#17475a;color:#fff;text-decoration:none;border-radius:12px;padding:14px;font-weight:700}
-.muted{color:#55707b;font-size:14px;margin:10px 0 0}
+.btn.line{background:#fff;color:#17475a;border:1.5px solid #17475a}section p{margin:0 0 14px}
+section .muted{color:#55707b;font-size:14px;margin:10px 0 0}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header><div><img src="apple-touch-icon.png" alt=""><div><h1>SPW สต๊อก</h1><p>รับเข้า เบิกออก และเช็กยอดคงเหลือ</p></div></div></header>
 <main>
-<section><a class="btn" id="open" href="#">เปิดแอปสต๊อก</a><p class="muted">ลงชื่อเข้าใช้ด้วย Gmail ที่ได้รับสิทธิ์แล้ว</p></section>
-<section id="ios" hidden><h2>เพิ่มไอคอนบน iPhone / iPad</h2><ol><li>เปิดหน้านี้ใน Safari</li><li>กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น)</li><li>เลือก “เพิ่มไปยังหน้าจอโฮม”</li><li>กด “เพิ่ม”</li></ol></section>
-<section id="android" hidden><h2>เพิ่มไอคอนบน Android</h2><ol><li>เปิดหน้านี้ใน Chrome</li><li>กดปุ่ม ⋮ มุมขวาบน</li><li>เลือก “เพิ่มลงในหน้าจอหลัก” หรือ “ติดตั้งแอป”</li></ol></section>
+<section id="line" hidden><h2>ตอนนี้เปิดอยู่ใน LINE</h2><p>ต้องเปิดด้วย <b class="br"></b> ก่อน จึงจะเพิ่มไอคอนได้</p><a class="btn" id="out" href="#">เปิดด้วย <span class="br"></span></a><p class="muted">ถ้ากดแล้วไม่เปลี่ยนหน้า ให้กด ⋮ มุมขวาล่างหรือขวาบนของ LINE แล้วเลือกเปิดในเบราว์เซอร์อื่น</p></section>
+<section id="ios" hidden><h2>เพิ่มไอคอนบน iPhone / iPad</h2><ol><li>อยู่หน้านี้ก่อน ยังไม่ต้องกดเปิดแอป</li><li>กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น) ถ้าไม่เห็น ให้กด ••• มุมขวาล่าง แล้วกด “แชร์”</li><li>เลือก “เพิ่มไปยังหน้าจอโฮม”</li><li>กด “เพิ่ม”</li></ol></section>
+<section id="android" hidden><h2>เพิ่มไอคอนบน Android</h2><ol><li>อยู่หน้านี้ก่อน ยังไม่ต้องกดเปิดแอป</li><li>กดปุ่ม ⋮ มุมขวาบนของ Chrome</li><li>เลือก “เพิ่มลงในหน้าจอหลัก” หรือ “ติดตั้งแอป”</li></ol></section>
 <section id="pc" hidden><h2>เพิ่มไอคอนบนคอม</h2><ol><li>เปิดหน้านี้ใน Chrome</li><li>กดปุ่ม ⋮ มุมขวาบน</li><li>เลือก “แคสต์ บันทึก และแชร์” แล้วเลือกติดตั้งหรือสร้างทางลัด</li></ol></section>
+<section id="go"><a class="btn line" id="open" href="#">เปิดแอปโดยไม่เพิ่มไอคอน</a><p class="muted">ลงชื่อเข้าใช้ด้วย Gmail ที่ได้รับสิทธิ์แล้ว</p></section>
 </main>
 <script>
 var APP_URL = 'https://script.google.com/macros/s/AKfycbwrJG6ZQGiSPV50Ogwekk-hFLYq9CIPW1SkO9vOjfx6261Q9SWMRLjx1-xldkr2sPuY3g/exec';
 document.getElementById('open').href = APP_URL;
 var ua = navigator.userAgent;
 var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-document.getElementById(ios ? 'ios' : /Android/i.test(ua) ? 'android' : 'pc').hidden = false;
+var android = /Android/i.test(ua);
+// เบราว์เซอร์ใน LINE เพิ่มไอคอนไม่ได้: openExternalBrowser=1 เป็นคำสั่งของ LINE ให้เปิดในเบราว์เซอร์หลักของเครื่อง
+var inLine = /\bLine\//i.test(ua);
+document.getElementById(inLine ? 'line' : ios ? 'ios' : android ? 'android' : 'pc').hidden = false;
+if (inLine) {
+  var names = document.querySelectorAll('.br');
+  for (var i = 0; i < names.length; i++) names[i].textContent = ios ? 'Safari' : android ? 'Chrome' : 'เบราว์เซอร์';
+  document.getElementById('out').href = 'https://spw-maintenance.github.io/app/stock/?openExternalBrowser=1';
+}
 // เปิดจากไอคอนบนหน้าจอโฮม: เข้าแอปให้เลย
 if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.href = APP_URL;
 </script>
