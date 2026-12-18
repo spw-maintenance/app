@@ -6,8 +6,6 @@
 <title>สต๊อก SPW</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="สต๊อก">
 <meta name="theme-color" content="#17475a">
@@ -30,8 +28,9 @@ section .muted{color:#55707b;font-size:14px;margin:10px 0 0}
 <body>
 <header><div><img src="apple-touch-icon.png" alt=""><div><h1>SPW สต๊อก</h1><p>รับเข้า เบิกออก และเช็กยอดคงเหลือ</p></div></div></header>
 <main>
+<section id="home" hidden><a class="btn" id="safari" href="#">เปิดแอปสต๊อก</a><p class="muted">แอปจะเปิดใน Safari ซึ่งจำการเข้าสู่ระบบไว้ให้</p><p class="muted">ถ้ากดแล้วไม่เปิด ให้ลบไอคอนนี้ แล้วเพิ่มใหม่โดยปิดสวิตช์ “เปิดเป็นแอปหน้าเว็บ”</p></section>
 <section id="line" hidden><h2>ตอนนี้เปิดอยู่ใน LINE</h2><p>ต้องเปิดด้วย <b class="br"></b> ก่อน จึงจะเพิ่มไอคอนได้</p><a class="btn" id="out" href="#">เปิดด้วย <span class="br"></span></a><p class="muted">ถ้ากดแล้วไม่เปลี่ยนหน้า ให้กด ⋮ มุมขวาล่างหรือขวาบนของ LINE แล้วเลือกเปิดในเบราว์เซอร์อื่น</p></section>
-<section id="ios" hidden><h2>เพิ่มไอคอนบน iPhone / iPad</h2><ol><li>อยู่หน้านี้ก่อน ยังไม่ต้องกดเปิดแอป</li><li>กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น) ถ้าไม่เห็น ให้กด ••• มุมขวาล่าง แล้วกด “แชร์”</li><li>เลือก “เพิ่มไปยังหน้าจอโฮม”</li><li>กด “เพิ่ม”</li></ol></section>
+<section id="ios" hidden><h2>เพิ่มไอคอนบน iPhone / iPad</h2><ol><li>อยู่หน้านี้ก่อน ยังไม่ต้องกดเปิดแอป</li><li>กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น) ถ้าไม่เห็น ให้กด ••• มุมขวาล่าง แล้วกด “แชร์”</li><li>เลือก “เพิ่มไปยังหน้าจอโฮม”</li><li>ปิดสวิตช์ “เปิดเป็นแอปหน้าเว็บ” (ถ้ามี) จะได้ไม่ต้องใส่รหัสผ่านใหม่</li><li>กด “เพิ่ม”</li></ol></section>
 <section id="android" hidden><h2>เพิ่มไอคอนบน Android</h2><ol><li>อยู่หน้านี้ก่อน ยังไม่ต้องกดเปิดแอป</li><li>กดปุ่ม ⋮ มุมขวาบนของ Chrome</li><li>เลือก “เพิ่มลงในหน้าจอหลัก” หรือ “ติดตั้งแอป”</li></ol></section>
 <section id="pc" hidden><h2>เพิ่มไอคอนบนคอม</h2><ol><li>เปิดหน้านี้ใน Chrome</li><li>กดปุ่ม ⋮ มุมขวาบน</li><li>เลือก “แคสต์ บันทึก และแชร์” แล้วเลือกติดตั้งหรือสร้างทางลัด</li></ol></section>
 <section id="go"><a class="btn line" id="open" href="#">เปิดแอปโดยไม่เพิ่มไอคอน</a><p class="muted">ลงชื่อเข้าใช้ด้วย Gmail ที่ได้รับสิทธิ์แล้ว</p></section>
@@ -44,14 +43,34 @@ var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.max
 var android = /Android/i.test(ua);
 // เบราว์เซอร์ใน LINE เพิ่มไอคอนไม่ได้: openExternalBrowser=1 เป็นคำสั่งของ LINE ให้เปิดในเบราว์เซอร์หลักของเครื่อง
 var inLine = /\bLine\//i.test(ua);
-document.getElementById(inLine ? 'line' : ios ? 'ios' : android ? 'android' : 'pc').hidden = false;
+// iPhone: แอปหน้าเว็บบนหน้าจอโฮมแยกการเข้าสู่ระบบจาก Safari จึงให้เปิดแอปใน Safari เสมอ
+var standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+var iosHome = ios && standalone;
+if (!ios) {
+  var mf = document.createElement('link');
+  mf.rel = 'manifest'; mf.href = 'manifest.webmanifest';
+  document.head.appendChild(mf);
+}
+document.getElementById('safari').href = APP_URL.replace('https://', 'x-safari-https://');
+document.getElementById('go').hidden = iosHome;
+document.getElementById(iosHome ? 'home' : inLine ? 'line' : ios ? 'ios' : android ? 'android' : 'pc').hidden = false;
 if (inLine) {
   var names = document.querySelectorAll('.br');
   for (var i = 0; i < names.length; i++) names[i].textContent = ios ? 'Safari' : android ? 'Chrome' : 'เบราว์เซอร์';
   document.getElementById('out').href = 'https://spw-maintenance.github.io/app/stock/?openExternalBrowser=1';
 }
-// เปิดจากไอคอนบนหน้าจอโฮม: เข้าแอปให้เลย
-if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.href = APP_URL;
+if (standalone && !ios) location.replace(APP_URL);
+if (ios && !standalone && !inLine) {
+  // ไอคอนจะจำที่อยู่ที่มี ?home=1 ไว้ แตะแล้วเข้าแอปทันที ส่วนแท็บที่กำลังติดตั้งอยู่จะไม่ถูกพาไป
+  var installing = false;
+  try { installing = sessionStorage.getItem('installing') === '1'; sessionStorage.setItem('installing', '1'); } catch (e) {}
+  if (/[?&]home=1/.test(location.search) && !installing) {
+    try { sessionStorage.removeItem('installing'); } catch (e) {}
+    location.replace(APP_URL);
+  } else {
+    history.replaceState(null, '', '?home=1');
+  }
+}
 </script>
 </body>
 </html>
