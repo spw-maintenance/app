@@ -41,10 +41,13 @@ body.full header,body.full main{display:none}
 <main>
 <section id="login" hidden><h2>ลงชื่อครั้งแรกบนเครื่องนี้</h2><p id="err" hidden></p><p>กดขอรหัส แล้วเข้าด้วย Gmail ที่ผู้ดูแลเพิ่มไว้ จะได้รหัส 8 หลัก</p><a class="btn" id="ask" target="_blank" rel="noopener" href="#">ขอรหัสด้วย Gmail</a><form id="form"><label for="code">ใส่รหัส 8 หลัก</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12"><button class="btn" id="enter" disabled>เข้าแอป</button></form><p class="muted">ทำครั้งเดียว ครั้งต่อไปแตะไอคอนแล้วเข้าแอปได้เลย</p></section>
 <section id="line" hidden><h2>ตอนนี้เปิดอยู่ใน LINE</h2><p>ต้องเปิดด้วย <b class="br"></b> ก่อน จึงจะเพิ่มไอคอนได้</p><a class="btn" id="out" href="#">เปิดด้วย <span class="br"></span></a><p class="muted">ถ้ากดแล้วไม่เปลี่ยนหน้า ให้กด ⋮ มุมขวาล่างหรือขวาบนของ LINE แล้วเลือกเปิดในเบราว์เซอร์อื่น</p></section>
-<section id="ios" hidden><h2>เพิ่มไอคอนบน iPhone / iPad</h2><ol><li>กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น) ถ้าไม่เห็น ให้กด ••• มุมขวาล่าง แล้วกด “แชร์”</li><li>เลือก “เพิ่มไปยังหน้าจอโฮม”</li><li>เปิดสวิตช์ “เปิดเป็นแอปหน้าเว็บ” ไว้ (สีเขียว)</li><li>กด “เพิ่ม” แล้วเปิดแอปจากไอคอน</li></ol></section>
+<section id="done" hidden><h2>ติดตั้งแล้ว</h2><p>เปิดแอปจากไอคอน “สต๊อก” ได้เลย</p></section>
+<section id="install" hidden><h2>ติดตั้งแอปสต๊อก</h2><p>ได้ไอคอนบนเครื่อง และเปิดเป็นหน้าต่างของแอปเอง</p><button class="btn" id="btnInstall">ติดตั้งแอป</button></section>
+<section id="ipad" hidden><h2>ติดตั้งบน iPad</h2><ol><li>เปิดหน้านี้ใน Safari</li><li>กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น) มุมขวาบน</li><li>เลือก “เพิ่มไปยังหน้าจอโฮม” ถ้าไม่เห็น ให้เลื่อนลงหรือกด “ดูเพิ่มเติม”</li><li>เปิดสวิตช์ “เปิดเป็นแอปหน้าเว็บ” ไว้ (สีเขียว) แล้วกด “เพิ่ม”</li><li>เปิดแอปจากไอคอน “สต๊อก”</li></ol></section>
+<section id="ios" hidden><h2>เพิ่มไอคอนบน iPhone</h2><ol><li>กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น) ถ้าไม่เห็น ให้กด ••• มุมขวาล่าง แล้วกด “แชร์”</li><li>เลือก “เพิ่มไปยังหน้าจอโฮม”</li><li>เปิดสวิตช์ “เปิดเป็นแอปหน้าเว็บ” ไว้ (สีเขียว)</li><li>กด “เพิ่ม” แล้วเปิดแอปจากไอคอน</li></ol></section>
 <section id="android" hidden><h2>เพิ่มไอคอนบน Android</h2><ol><li>กดปุ่ม ⋮ มุมขวาบนของ Chrome</li><li>เลือก “เพิ่มลงในหน้าจอหลัก” หรือ “ติดตั้งแอป”</li><li>เปิดแอปจากไอคอน</li></ol></section>
-<section id="pc" hidden><h2>เพิ่มไอคอนบนคอม</h2><ol><li>เปิดหน้านี้ใน Chrome</li><li>กดปุ่ม ⋮ มุมขวาบน</li><li>เลือก “แคสต์ บันทึก และแชร์” แล้วเลือกติดตั้งหรือสร้างทางลัด</li></ol></section>
-<section id="go" hidden><a class="btn line" href="?open=1">เปิดแอปโดยไม่เพิ่มไอคอน</a></section>
+<section id="pc" hidden><h2>ติดตั้งบนคอม</h2><ol><li>เปิดหน้านี้ใน Chrome หรือ Edge</li><li>Chrome: กด ⋮ มุมขวาบน เลือก “แคสต์ บันทึก และแชร์” แล้วเลือก “ติดตั้งหน้าเว็บเป็นแอป”</li><li>Edge: กด ⋯ มุมขวาบน เลือก “แอป” แล้วเลือกติดตั้งไซต์นี้เป็นแอป</li></ol><p class="muted">ถ้าเคยติดตั้งแล้ว ให้เปิดจากไอคอน “สต๊อก” ในเครื่อง</p></section>
+<section id="go" hidden><a class="btn line" href="?open=1">เปิดแอปโดยไม่ติดตั้ง</a></section>
 </main>
 <script>
 // APP_URL: ตัวแอป (ฝังในหน้านี้) · LOGIN_URL: หน้าขอรหัสด้วย Gmail
@@ -55,6 +58,7 @@ var KEY = 'stockSpwToken';
 var $ = function (id) { return document.getElementById(id); };
 var ua = navigator.userAgent;
 var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+var ipad = ios && !/iPhone|iPod/i.test(ua);
 var android = /Android/i.test(ua);
 var inLine = /\bLine\//i.test(ua);
 var standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
@@ -66,7 +70,7 @@ function saveToken(t) {
   try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch (e) {}
 }
 function show(ids) {
-  ['login', 'line', 'ios', 'android', 'pc', 'go'].forEach(function (id) { $(id).hidden = ids.indexOf(id) < 0; });
+  ['login', 'line', 'done', 'install', 'ios', 'ipad', 'android', 'pc', 'go'].forEach(function (id) { $(id).hidden = ids.indexOf(id) < 0; });
 }
 function closeApp() {
   ['app', 'top', 'wait'].forEach(function (id) { if ($(id)) $(id).remove(); });
@@ -75,6 +79,7 @@ function closeApp() {
 }
 function showLogin(msg) {
   closeApp();
+  atHome = false;
   show(['login']);
   $('err').textContent = msg || '';
   $('err').hidden = !msg;
@@ -127,6 +132,30 @@ $('form').onsubmit = function (e) {
     });
 };
 
+// ปุ่มติดตั้ง: Chrome / Edge บนคอมและ Android แจ้งเมื่อพร้อม ถ้าไม่แจ้งจะแสดงวิธีกดจากเมนูแทน
+var installEvent = null, atHome = false;
+function showHome(installed) {
+  atHome = true;
+  show([installed ? 'done' : installEvent ? 'install' : ipad ? 'ipad' : ios ? 'ios' : android ? 'android' : 'pc', 'go']);
+}
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  installEvent = e;
+  if (atHome) showHome();
+});
+window.addEventListener('appinstalled', function () {
+  installEvent = null;
+  if (atHome) showHome(true);
+});
+$('btnInstall').onclick = function () {
+  var e = installEvent;
+  if (!e) return;
+  installEvent = null;   // ใช้ได้ครั้งเดียว ถ้ากดยกเลิกจะแสดงวิธีกดจากเมนู
+  e.prompt();
+  e.userChoice.then(function (r) { if (r.outcome !== 'accepted') showHome(); });
+};
+if (!ios && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+
 // ไอคอนบน iPhone จะจำที่อยู่ของหน้านี้ ส่วนเครื่องอื่นใช้ manifest
 if (!ios) {
   var mf = document.createElement('link');
@@ -141,7 +170,7 @@ if (standalone || /[?&](open|home)=1/.test(location.search)) {
   $('out').href = 'https://spw-maintenance.github.io/app/stock/?openExternalBrowser=1';
   show(['line']);
 } else {
-  show([ios ? 'ios' : android ? 'android' : 'pc', 'go']);
+  showHome();
 }
 </script>
 </body>
