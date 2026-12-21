@@ -6,6 +6,7 @@
 <title>สต๊อก SPW</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="สต๊อก">
 <meta name="theme-color" content="#17475a">
@@ -19,57 +20,128 @@ h1{margin:0;font-size:22px;line-height:1.3}header p{margin:2px 0 0;color:#d5e6f0
 main{max-width:520px;margin:auto;padding:18px 16px 40px}
 section{background:#fff;border:1px solid #dbe4e8;border-radius:16px;padding:18px;margin-bottom:14px}
 h2{margin:0 0 10px;font-size:18px}ol{margin:0;padding-left:22px}li{margin-bottom:8px}
-.btn{display:block;text-align:center;background:#17475a;color:#fff;text-decoration:none;border-radius:12px;padding:14px;font-weight:700}
+.btn{display:block;width:100%;text-align:center;background:#17475a;color:#fff;text-decoration:none;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700}
+.btn:disabled{opacity:.5}
 .btn.line{background:#fff;color:#17475a;border:1.5px solid #17475a}section p{margin:0 0 14px}
 section .muted{color:#55707b;font-size:14px;margin:10px 0 0}
+label{display:block;margin:20px 0 6px;font-weight:700}
+input{width:100%;font:inherit;font-size:26px;letter-spacing:3px;text-align:center;padding:10px;border:1.5px solid #b9cad2;border-radius:12px;margin-bottom:12px;color:inherit;background:#fff}
+#err{background:#fcebeb;color:#791f1f;border-radius:10px;padding:10px 12px}
+body.full{overflow:hidden;background:#fff}
+body.full header,body.full main{display:none}
+#top{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#17475a}
+#app{position:fixed;left:0;top:env(safe-area-inset-top);width:100%;height:calc(100% - env(safe-area-inset-top));border:0;background:#fff}
+#wait{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;color:#55707b}
+#wait img{width:84px;height:84px;border-radius:20px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header><div><img src="apple-touch-icon.png" alt=""><div><h1>SPW สต๊อก</h1><p>รับเข้า เบิกออก และเช็กยอดคงเหลือ</p></div></div></header>
 <main>
-<section id="home" hidden><a class="btn" id="safari" href="#">เปิดแอปสต๊อก</a><p class="muted">แอปจะเปิดใน Safari ซึ่งจำการเข้าสู่ระบบไว้ให้</p><p class="muted">ถ้ากดแล้วไม่เปิด ให้ลบไอคอนนี้ แล้วเพิ่มใหม่โดยปิดสวิตช์ “เปิดเป็นแอปหน้าเว็บ”</p></section>
+<section id="login" hidden><h2>ลงชื่อครั้งแรกบนเครื่องนี้</h2><p id="err" hidden></p><p>กดขอรหัส แล้วเข้าด้วย Gmail ที่ผู้ดูแลเพิ่มไว้ จะได้รหัส 8 หลัก</p><a class="btn" id="ask" target="_blank" rel="noopener" href="#">ขอรหัสด้วย Gmail</a><form id="form"><label for="code">ใส่รหัส 8 หลัก</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12"><button class="btn" id="enter" disabled>เข้าแอป</button></form><p class="muted">ทำครั้งเดียว ครั้งต่อไปแตะไอคอนแล้วเข้าแอปได้เลย</p></section>
 <section id="line" hidden><h2>ตอนนี้เปิดอยู่ใน LINE</h2><p>ต้องเปิดด้วย <b class="br"></b> ก่อน จึงจะเพิ่มไอคอนได้</p><a class="btn" id="out" href="#">เปิดด้วย <span class="br"></span></a><p class="muted">ถ้ากดแล้วไม่เปลี่ยนหน้า ให้กด ⋮ มุมขวาล่างหรือขวาบนของ LINE แล้วเลือกเปิดในเบราว์เซอร์อื่น</p></section>
-<section id="ios" hidden><h2>เพิ่มไอคอนบน iPhone / iPad</h2><ol><li>อยู่หน้านี้ก่อน ยังไม่ต้องกดเปิดแอป</li><li>กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น) ถ้าไม่เห็น ให้กด ••• มุมขวาล่าง แล้วกด “แชร์”</li><li>เลือก “เพิ่มไปยังหน้าจอโฮม”</li><li>ปิดสวิตช์ “เปิดเป็นแอปหน้าเว็บ” (ถ้ามี) จะได้ไม่ต้องใส่รหัสผ่านใหม่</li><li>กด “เพิ่ม”</li></ol></section>
-<section id="android" hidden><h2>เพิ่มไอคอนบน Android</h2><ol><li>อยู่หน้านี้ก่อน ยังไม่ต้องกดเปิดแอป</li><li>กดปุ่ม ⋮ มุมขวาบนของ Chrome</li><li>เลือก “เพิ่มลงในหน้าจอหลัก” หรือ “ติดตั้งแอป”</li></ol></section>
+<section id="ios" hidden><h2>เพิ่มไอคอนบน iPhone / iPad</h2><ol><li>กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น) ถ้าไม่เห็น ให้กด ••• มุมขวาล่าง แล้วกด “แชร์”</li><li>เลือก “เพิ่มไปยังหน้าจอโฮม”</li><li>เปิดสวิตช์ “เปิดเป็นแอปหน้าเว็บ” ไว้ (สีเขียว)</li><li>กด “เพิ่ม” แล้วเปิดแอปจากไอคอน</li></ol></section>
+<section id="android" hidden><h2>เพิ่มไอคอนบน Android</h2><ol><li>กดปุ่ม ⋮ มุมขวาบนของ Chrome</li><li>เลือก “เพิ่มลงในหน้าจอหลัก” หรือ “ติดตั้งแอป”</li><li>เปิดแอปจากไอคอน</li></ol></section>
 <section id="pc" hidden><h2>เพิ่มไอคอนบนคอม</h2><ol><li>เปิดหน้านี้ใน Chrome</li><li>กดปุ่ม ⋮ มุมขวาบน</li><li>เลือก “แคสต์ บันทึก และแชร์” แล้วเลือกติดตั้งหรือสร้างทางลัด</li></ol></section>
-<section id="go"><a class="btn line" id="open" href="#">เปิดแอปโดยไม่เพิ่มไอคอน</a><p class="muted">ลงชื่อเข้าใช้ด้วย Gmail ที่ได้รับสิทธิ์แล้ว</p></section>
+<section id="go" hidden><a class="btn line" href="?open=1">เปิดแอปโดยไม่เพิ่มไอคอน</a></section>
 </main>
 <script>
-var APP_URL = 'https://script.google.com/macros/s/AKfycbwrJG6ZQGiSPV50Ogwekk-hFLYq9CIPW1SkO9vOjfx6261Q9SWMRLjx1-xldkr2sPuY3g/exec';
-document.getElementById('open').href = APP_URL;
+// APP_URL: ตัวแอป (ฝังในหน้านี้) · LOGIN_URL: หน้าขอรหัสด้วย Gmail
+var APP_URL = 'https://script.google.com/macros/s/AKfycbwOx0RUG0mjTNzmjClcLqYppZvgB_GvclTVl93upUNhY0QW901RpIxbNRBUHOQ0DMPOig/exec';
+var LOGIN_URL = 'https://script.google.com/macros/s/AKfycbwrJG6ZQGiSPV50Ogwekk-hFLYq9CIPW1SkO9vOjfx6261Q9SWMRLjx1-xldkr2sPuY3g/exec?login=1';
+var APP_HOSTS = /^https:\/\/([\w-]+\.)*(googleusercontent\.com|script\.google\.com)$/;
+var KEY = 'stockSpwToken';
+var $ = function (id) { return document.getElementById(id); };
 var ua = navigator.userAgent;
 var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 var android = /Android/i.test(ua);
-// เบราว์เซอร์ใน LINE เพิ่มไอคอนไม่ได้: openExternalBrowser=1 เป็นคำสั่งของ LINE ให้เปิดในเบราว์เซอร์หลักของเครื่อง
 var inLine = /\bLine\//i.test(ua);
-// iPhone: แอปหน้าเว็บบนหน้าจอโฮมแยกการเข้าสู่ระบบจาก Safari จึงให้เปิดแอปใน Safari เสมอ
 var standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-var iosHome = ios && standalone;
+var frame = null, token = '';
+try { token = localStorage.getItem(KEY) || ''; } catch (e) {}
+
+function saveToken(t) {
+  token = t;
+  try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch (e) {}
+}
+function show(ids) {
+  ['login', 'line', 'ios', 'android', 'pc', 'go'].forEach(function (id) { $(id).hidden = ids.indexOf(id) < 0; });
+}
+function closeApp() {
+  ['app', 'top', 'wait'].forEach(function (id) { if ($(id)) $(id).remove(); });
+  frame = null;
+  document.body.className = '';
+}
+function showLogin(msg) {
+  closeApp();
+  show(['login']);
+  $('err').textContent = msg || '';
+  $('err').hidden = !msg;
+}
+function openApp() {
+  if (!token) return showLogin();
+  closeApp();
+  document.body.className = 'full';
+  document.body.insertAdjacentHTML('beforeend', '<div id="top"></div><iframe id="app" title="แอปสต๊อก" allow="camera; clipboard-write; fullscreen"></iframe><div id="wait"><img src="icon-192.png" alt="">กำลังเปิดแอป...</div>');
+  frame = $('app');
+  frame.src = APP_URL + '?embed=1';
+}
+// รับข้อความเฉพาะจากหน้าต่างที่อยู่ในกรอบแอปของเราเท่านั้น
+function fromApp(win) {
+  if (!frame || !win) return false;
+  for (var w = win, i = 0; i < 6; i++) {
+    if (w === frame.contentWindow) return true;
+    if (w === w.parent) return false;
+    w = w.parent;
+  }
+  return false;
+}
+window.addEventListener('message', function (ev) {
+  if (!APP_HOSTS.test(ev.origin) || !fromApp(ev.source) || !ev.data) return;
+  if (ev.data.stock === 'ready') {
+    ev.source.postMessage({ stock: 'token', token: token }, ev.origin);
+    if ($('wait')) $('wait').remove();
+  } else if (ev.data.stock === 'login') {
+    saveToken('');
+    showLogin('กรุณาลงชื่อใหม่อีกครั้ง');
+  }
+});
+
+// iPhone: ไอคอนแยกการเข้าสู่ระบบจาก Safari จึงขอรหัสใน Safari ที่เข้า Gmail ไว้แล้ว
+$('ask').href = ios && standalone ? LOGIN_URL.replace('https://', 'x-safari-https://') : LOGIN_URL;
+$('code').oninput = function () { $('enter').disabled = this.value.replace(/\D/g, '').length !== 8; };
+$('form').onsubmit = function (e) {
+  e.preventDefault();
+  var b = $('enter');
+  b.disabled = true; b.textContent = 'กำลังตรวจรหัส...';
+  fetch(APP_URL, { method: 'POST', credentials: 'omit', body: JSON.stringify({ code: $('code').value }) })
+    .then(function (r) { return r.json(); })
+    .catch(function () { return { error: 'เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่' }; })
+    .then(function (r) {
+      b.textContent = 'เข้าแอป';
+      if (!r.token) { b.disabled = false; return showLogin(r.error); }
+      $('code').value = '';
+      saveToken(r.token);
+      openApp();
+    });
+};
+
+// ไอคอนบน iPhone จะจำที่อยู่ของหน้านี้ ส่วนเครื่องอื่นใช้ manifest
 if (!ios) {
   var mf = document.createElement('link');
   mf.rel = 'manifest'; mf.href = 'manifest.webmanifest';
   document.head.appendChild(mf);
 }
-document.getElementById('safari').href = APP_URL.replace('https://', 'x-safari-https://');
-document.getElementById('go').hidden = iosHome;
-document.getElementById(iosHome ? 'home' : inLine ? 'line' : ios ? 'ios' : android ? 'android' : 'pc').hidden = false;
-if (inLine) {
-  var names = document.querySelectorAll('.br');
-  for (var i = 0; i < names.length; i++) names[i].textContent = ios ? 'Safari' : android ? 'Chrome' : 'เบราว์เซอร์';
-  document.getElementById('out').href = 'https://spw-maintenance.github.io/app/stock/?openExternalBrowser=1';
-}
-if (standalone && !ios) location.replace(APP_URL);
-if (ios && !standalone && !inLine) {
-  // ไอคอนจะจำที่อยู่ที่มี ?home=1 ไว้ แตะแล้วเข้าแอปทันที ส่วนแท็บที่กำลังติดตั้งอยู่จะไม่ถูกพาไป
-  var installing = false;
-  try { installing = sessionStorage.getItem('installing') === '1'; sessionStorage.setItem('installing', '1'); } catch (e) {}
-  if (/[?&]home=1/.test(location.search) && !installing) {
-    try { sessionStorage.removeItem('installing'); } catch (e) {}
-    location.replace(APP_URL);
-  } else {
-    history.replaceState(null, '', '?home=1');
-  }
+if (standalone || /[?&](open|home)=1/.test(location.search)) {
+  openApp();
+} else if (inLine) {
+  // openExternalBrowser=1 เป็นคำสั่งของ LINE ให้เปิดในเบราว์เซอร์หลักของเครื่อง
+  document.querySelectorAll('.br').forEach(function (n) { n.textContent = ios ? 'Safari' : android ? 'Chrome' : 'เบราว์เซอร์'; });
+  $('out').href = 'https://spw-maintenance.github.io/app/stock/?openExternalBrowser=1';
+  show(['line']);
+} else {
+  show([ios ? 'ios' : android ? 'android' : 'pc', 'go']);
 }
 </script>
 </body>
